@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📝 Testlar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #fff;
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 15, 40, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: -1;
+    }
+
+    h1 { margin-bottom: 20px; }
+
+    .fanlar, .sinf, .boshlash {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    .fanlar.active, .sinf.active, .boshlash.active {
+      display: flex;
+    }
+
+    .btn {
+      background: rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 12px;
+      min-width: 200px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .btn:hover {
+      background: rgba(79,195,247,0.3);
+      transform: scale(1.05);
+    }
+
+    .boshlash button {
+      background: linear-gradient(135deg, #1976d2, #0d47a1);
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+    .boshlash button:hover {
+      background: linear-gradient(135deg, #2196f3, #0d47a1);
+      transform: scale(1.08);
+    }
+.home-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid #4fc3f7;
+  box-shadow: 0 0 10px rgba(79,195,247,0.7);
+  background: #001028;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.home-btn img {
+  width: 24px;
+  height: 24px;
+}
+
+  </style>
+</head>
+<body>
+
+  <h1>📝 Testlar</h1>
+
+  <!-- 1. Fan tanlash -->
+  <div id="fanlar" class="fanlar active">
+    <div class="btn" onclick="tanlaFan('Matematika')">📐 Matematika</div>
+    <div class="btn" onclick="tanlaFan('Ingliz tili')">📖 Ingliz tili</div>
+    <div class="btn" onclick="tanlaFan('Informatika')">💻 Informatika</div>
+    <div class="btn" onclick="tanlaFan('Tarix / Geografiya')">🌍 Tarix / Geografiya</div>
+    <div class="btn" onclick="tanlaFan('Zakovat')">🎤 Zakovat / Mantiqiy savollar</div>
+    <div class="btn" onclick="tanlaFan('Fizika')">⚡ Fizika</div>
+  </div>
+
+  <!-- 2. Sinf tanlash -->
+  <div id="sinf" class="sinf"></div>
+
+  <!-- 3. Boshlash -->
+  <div id="boshlash" class="boshlash">
+    <button onclick="startTest()">🚀 Testni boshlash</button>
+  </div>
+
+  <script>
+    let tanlanganFan = "";
+    let tanlanganSinf = "";
+
+    function tanlaFan(fan) {
+      tanlanganFan = fan;
+      document.getElementById("fanlar").classList.remove("active");
+      const sinfDiv = document.getElementById("sinf");
+      sinfDiv.innerHTML = "";
+      for (let i = 5; i <= 11; i++) {
+        sinfDiv.innerHTML += `<div class="btn" onclick="tanlaSinf('${i}-sinf')">${i}-sinf</div>`;
+      }
+      sinfDiv.classList.add("active");
+    }
+
+    function tanlaSinf(sinf) {
+      tanlanganSinf = sinf;
+      document.getElementById("sinf").classList.remove("active");
+      document.getElementById("boshlash").classList.add("active");
+    }
+
+    function startTest() {
+      alert(`Fan: ${tanlanganFan}\nSinf: ${tanlanganSinf}\nTest boshlanmoqda...`);
+      // bu yerda test sahifasiga yo'naltirish mumkin
+      // window.location.href = "test.html?fan=" + tanlanganFan + "&sinf=" + tanlanganSinf;
+    }
+  </script>
+<a href="index.html" class="home-btn">
+  <img src="https://img.icons8.com/?size=100&id=1iF9PyJ2Thzo&format=png&color=ffffff" alt="Home">
+</a>
+</body>
+</html>

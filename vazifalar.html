@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vazifalar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644')
+                  no-repeat center center/cover;
+      color: white;
+      height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 10, 30, 0.7);
+      backdrop-filter: blur(8px); /* kuchliroq blur */
+      z-index: -1;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+      gap: 15px;
+    }
+    .tabs button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #1976d2, #0d47a1);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+    .tabs button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #2196f3, #0d47a1);
+    }
+    .content {
+      margin: 40px auto;
+      width: 80%;
+      max-width: 700px;
+    }
+    .task-card {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    .task-card h3 {
+      margin: 0 0 10px;
+      color: #4fc3f7;
+    }
+    .rewards {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+      background: rgba(0,0,0,0.5);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: flex;
+      gap: 10px;
+    }
+    .rewards span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<a href="shop.html" class="shop-btn">
+  <img src="https://img.icons8.com/?size=100&id=8304&format=png&color=ffffff" 
+       alt="Shop"
+       style="width:45px; height:45px;">
+</a>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button onclick="showTab('daily')">Kunlik</button>
+    <button onclick="showTab('weekly')">Haftalik</button>
+    <button onclick="showTab('monthly')">Oylik</button>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div id="daily" class="tab">
+      <div class="task-card">
+        <h3>📌 Kunlik vazifa 1</h3>
+        <p>Matematikadan 5 ta misol yeching.</p>
+        <div class="rewards">
+          <span>🪙 10 koin</span>
+          <span>🎯 5 ball</span>
+        </div>
+      </div>
+      <div class="task-card">
+        <h3>📌 Kunlik vazifa 2</h3>
+        <p>Ingliz tilidan 10 ta yangi so‘z yodlang.</p>
+        <div class="rewards">
+          <span>🪙 8 koin</span>
+          <span>🎯 4 ball</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="weekly" class="tab" style="display:none;">
+      <div class="task-card">
+        <h3>📌 Haftalik vazifa 1</h3>
+        <p>Bir hafta davomida kitobdan 30 bet o‘qing.</p>
+        <div class="rewards">
+          <span>🪙 25 koin</span>
+          <span>🎯 15 ball</span>
+        </div>
+      </div>
+      <div class="task-card">
+        <h3>📌 Haftalik vazifa 2</h3>
+        <p>Bir marta darsdan tashqari loyihada ishtirok eting.</p>
+        <div class="rewards">
+          <span>🪙 20 koin</span>
+          <span>🎯 10 ball</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="monthly" class="tab" style="display:none;">
+      <div class="task-card">
+        <h3>📌 Oylik vazifa 1</h3>
+        <p>Bir oyda yangi fan bo‘yicha taqdimot tayyorlang.</p>
+        <div class="rewards">
+          <span>🪙 50 koin</span>
+          <span>🎯 30 ball</span>
+        </div>
+      </div>
+      <div class="task-card">
+        <h3>📌 Oylik vazifa 2</h3>
+        <p>Testlardan umumiy 70% dan yuqori natija oling.</p>
+        <div class="rewards">
+          <span>🪙 40 koin</span>
+          <span>🎯 25 ball</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.style.display = "none";
+      });
+      document.getElementById(tabId).style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

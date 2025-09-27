@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📊 Reyting</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #fff;
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f') no-repeat center center/cover;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 15, 40, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: -1;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: rgba(255,255,255,0.1);
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+    }
+    .tabs button {
+      flex: 1;
+      padding: 12px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+      transition: 0.3s;
+    }
+    .tabs button:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    .tabs button.active {
+      background: #4a90e2;
+      color: #fff;
+      border-bottom: 3px solid #fff;
+    }
+
+    /* Content */
+    .content {
+      padding: 18px;
+    }
+    .student {
+      padding: 10px 12px;
+      margin: 6px 0;
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+    }
+    .student span {
+      font-size: 14px;
+      color: #ddd;
+    }
+    .highlight {
+      font-weight: bold;
+      color: #ffeb3b;
+      background: rgba(255,235,59,0.2);
+    }
+    h2, h3 {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    /* Shop tugma */
+    .shop {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d47a1, #42a5f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(66,165,245,0.8);
+    }
+    .shop img {
+      width: 30px;
+      height: 30px;
+      filter: invert(1);
+    }
+  </style>
+</head>
+<body>
+ 
+  <header style="position:relative; padding:15px 0; text-align:center;">
+
+  <!-- Home + Profile yonma-yon -->
+  <div style="position:absolute; top:12px; left:15px; display:flex; gap:12px;">
+    
+    <!-- Home -->
+    <a href="index.html" 
+       style="width:45px; height:45px; 
+              border-radius:50%; 
+              border:2px solid #4fc3f7; 
+              box-shadow:0 0 10px rgba(79,195,247,0.7); 
+              background:#001028; 
+              display:flex; justify-content:center; align-items:center;">
+      <img src="https://img.icons8.com/?size=100&id=1iF9PyJ2Thzo&format=png&color=ffffff" 
+           alt="Home" 
+           style="width:24px; height:24px;">
+    </a>
+
+    <!-- Profile -->
+    <a href="profile.html" 
+       style="width:45px; height:45px; 
+              border-radius:50%; 
+              border:2px solid #4fc3f7; 
+              box-shadow:0 0 10px rgba(79,195,247,0.7); 
+              background:#001028; 
+              display:flex; justify-content:center; align-items:center;">
+      <img src="https://img.icons8.com/?size=100&id=12437&format=png&color=ffffff" 
+           alt="Profile" 
+           style="width:24px; height:24px;">
+    </a>
+
+
+  </div>
+
+  <!-- Markazdagi sarlavha -->
+  <h1 style="margin:0; font-size:28px;">📊 Reyting</h1>
+</header>
+
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button onclick="showTab('class')" class="active">🏫 Sinf</button>
+    <button onclick="showTab('grade')">👥 Tengdoshlar</button>
+    <button onclick="showTab('school')">🌍 Maktab</button>
+  </div>
+
+  <!-- Content -->
+  <div id="content" class="content"></div>
+
+  <!-- Shop tugma -->
+  <a href="shop.html" class="shop">
+    <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="Shop">
+  </a>
+
+  <script>
+    // Foydalanuvchi
+    const currentUser = {name: "Ismatilloyev Muhammadali", sinf: "7-D", score: 83};
+
+    // O‘quvchilar bazasi (namuna)
+    const students = [
+      {name: "Aliyev Aziz", sinf: "7-D", score: 95},
+      {name: "Karimova Malika", sinf: "7-D", score: 91},
+      {name: "Rustamov Bek", sinf: "7-A", score: 89},
+      {name: "Sodiqova Laylo", sinf: "7-C", score: 88},
+      {name: "Ismatilloyev Muhammadali", sinf: "7-D", score: 83},
+      {name: "Valiyev Ko‘zim", sinf: "7-B", score: 80},
+      {name: "Xolmatov Shaxzod", sinf: "8-A", score: 97},
+      {name: "Rahimov Sherzod", sinf: "8-B", score: 93},
+      {name: "Tohirova Zebo", sinf: "8-A", score: 86},
+      {name: "Qodirov Jamshid", sinf: "7-D", score: 75},
+      {name: "Abdullayev Anvar", sinf: "7-B", score: 70},
+      {name: "Shirinova Dilnoza", sinf: "9-A", score: 99}
+    ];
+
+    function showTab(type) {
+      document.querySelectorAll('.tabs button').forEach(btn => btn.classList.remove('active'));
+      if (type === "class") document.querySelectorAll('.tabs button')[0].classList.add('active');
+      if (type === "grade") document.querySelectorAll('.tabs button')[1].classList.add('active');
+      if (type === "school") document.querySelectorAll('.tabs button')[2].classList.add('active');
+      renderList(type);
+    }
+
+    function renderList(type) {
+      let filtered = [];
+      if (type === "class") {
+        filtered = students.filter(s => s.sinf === currentUser.sinf);
+      } else if (type === "grade") {
+        let grade = currentUser.sinf.split("-")[0]; // faqat sinf raqami
+        filtered = students.filter(s => s.sinf.startsWith(grade));
+      } else {
+        filtered = [...students];
+      }
+
+      filtered.sort((a, b) => b.score - a.score);
+
+      let html = "<h2>🏆 Top 10</h2>";
+      filtered.slice(0, 10).forEach((s, i) => {
+        html += `
+          <div class="student ${s.name===currentUser.name ? "highlight" : ""}">
+            <div>${i+1}. ${s.name}</div>
+            <span>📚 ${s.sinf} |  ${s.score}</span>
+          </div>`;
+      });
+
+      // Foydalanuvchi joyini topish
+      let index = filtered.findIndex(s => s.name === currentUser.name);
+      if (index >= 10) {
+        html += `<h3>🙋 Sizning o‘rningiz:</h3>`;
+        html += `
+          <div class="student highlight">
+            <div>${index+1}. ${currentUser.name}</div>
+            <span>📚 ${currentUser.sinf} |  ${currentUser.score}</span>
+          </div>`;
+      }
+
+      document.getElementById("content").innerHTML = html;
+    }
+
+    // Boshlang‘ich – sinf bo‘yicha
+    renderList("class");
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Sahifasi</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f') no-repeat center center/cover;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 15, 40, 0.7);
+      backdrop-filter: blur(6px);
+      z-index: -1;
+    }
+    .card {
+      background: rgba(0,0,30,0.7);
+      padding: 25px;
+      border-radius: 15px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      background: url('https://img.icons8.com/?size=100&id=12437&format=png&color=ffffff') no-repeat center/cover;
+      border: 3px solid #4fc3f7;
+      box-shadow: 0 0 12px #4fc3f7;
+    }
+    h2 {
+      margin: 10px 0;
+    }
+    .info {
+      text-align: left;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+    .badge {
+      display: inline-block;
+      margin: 5px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: #1565c0;
+      color: #fff;
+      font-size: 14px;
+    }
+    .back-btn {
+      display: block;
+      margin-top: 20px;
+      padding: 10px;
+      background: #e53935;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .back-btn:hover {
+      background: #b71c1c;
+    }
+  </style>
+</head>
+<body>
+
+<a href="index.html" 
+   style="position:absolute; top:15px; left:15px; 
+          width:45px; height:45px; 
+          border-radius:50%; 
+          border:2px solid #4fc3f7; 
+          box-shadow:0 0 10px rgba(79,195,247,0.7); 
+          background:#001028; 
+          display:flex; justify-content:center; align-items:center;">
+  <img src="https://img.icons8.com/?size=100&id=1iF9PyJ2Thzo&format=png&color=ffffff" 
+       alt="Home" 
+       style="width:24px; height:24px;">
+</a>
+
+  <div class="card">
+    <div class="avatar"></div>
+    <h2>Ism Familiya</h2>
+    <div class="info">
+      <p><b>Sinf:</b> 7-"A"</p>
+      <p><b>Reyting o‘rni:</b> 3-o‘rin</p>
+      <p><b>Ball:</b> 120</p>
+      <p><b>Coin:</b> 15</p>
+    </div>
+    <h3>🏆 Sovrinlar</h3>
+    <div>
+      <span class="badge">⭐ A'lochi</span>
+      <span class="badge">🥇 1-Test G‘olibi</span>
+      <span class="badge">📚 Faol o‘quvchi</span>
+    </div>
+    <a href="index.html" class="back-btn">⬅ Orqaga</a>
+  </div>
+</body>
+</html>
